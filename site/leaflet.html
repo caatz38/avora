@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaflet AVORA</title>
+<meta name="claude:search" content="Leaflet trifold interaktif AVORA “Puberty: Unlocked” yang bisa dibuka-lipat dalam 3D bergaya komputer retro pastel, dibalik ke sisi luar, dan diperbesar per panel. Berisi penjelasan pubertas, kartu flip mitos vs fakta, checklist self-check, dan kebiasaan sehat remaja. Bisa dicetak sebagai brosur lipat tiga A4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/leaflet.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="back" href="index.html">← Kembali ke website</a>
+  <span class="ttl">Leaflet · Puberty: Unlocked</span>
+</header>
+
+<main class="desk">
+  <div class="controls" role="toolbar" aria-label="Kontrol leaflet">
+    <button class="ctl" id="bClose" aria-pressed="true">Tertutup</button>
+    <button class="ctl" id="bOpen" aria-pressed="false">Buka lipatan</button>
+    <button class="ctl" id="bOut" aria-pressed="false">Sisi luar</button>
+    <button class="ctl ghost" id="bRead">Mode baca</button>
+    <button class="ctl ghost" id="bPrint">Cetak A4</button>
+  </div>
+  <p class="hint" id="hint">Klik sampul untuk membuka. Saat terbuka, klik panel mana saja untuk memperbesar.</p>
+
+  <div class="stage" id="stage">
+    <div class="sheet closed" id="sheet">
+      <div class="pn left"><div class="face front" data-t="i1"></div><div class="face backf" data-t="o3"></div></div>
+      <div class="pn mid"><div class="face front" data-t="i2"></div><div class="face backf" data-t="o2"></div></div>
+      <div class="pn right"><div class="face front" data-t="i3"></div><div class="face backf" data-t="o1"></div></div>
+    </div>
+  </div>
+  <p class="kbd">Tombol panah: buka/tutup · F: balik sisi · Enter pada panel: perbesar</p>
+</main>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-labelledby="zt">
+  <div class="zbox">
+    <div class="ztop"><span id="zt" class="px">Panel</span><button class="ctl sm" id="zx" aria-label="Tutup">Tutup ✕</button></div>
+    <div class="zpanel" id="zp"></div>
+    <div class="znav"><button class="ctl sm" id="zprev">← Sebelumnya</button><span id="zc"></span><button class="ctl sm" id="znext">Berikutnya →</button></div>
+  </div>
+</div>
+
+<div class="print" id="print" aria-hidden="true"></div>
+
+<!-- Panel content. Outside: o1 (flap) o2 (back) o3 (cover). Inside: i1 i2 i3. -->
+<template id="t-o3">
+  <div class="p cover">
+    <span class="tagp">Season 1</span>
+    <div class="orbp"><i></i><i></i><b></b></div>
+    <h1>Puberty:<br><span>Unlocked</span></h1>
+    <p class="big">Tubuhmu lagi update. Ini bukan bug.</p>
+    <p>Panduan saku pubertas & kebiasaan sehat untuk remaja 13–19 tahun.</p>
+    <div class="brand">AVORA</div>
+    <span class="open-me">Klik untuk buka ↗</span>
+  </div>
+</template>
+
+<template id="t-o1">
+  <div class="p flap">
+    <h2>Aku kira cuma aku…</h2>
+    <p>Banyak yang malu bertanya soal pubertas karena merasa jadi satu-satunya. Padahal hampir semua remaja melewati hal yang sama.</p>
+    <h3>Self-check: level berapa kamu?</h3>
+    <p class="sm">Centang yang sudah kamu pahami.</p>
+    <ul class="chks">
+      <li><label><input type="checkbox" class="chk" data-k="0"> Pubertas mulai di usia yang beda-beda</label></li>
+      <li><label><input type="checkbox" class="chk" data-k="1"> Aku tahu kenapa jerawat muncul</label></li>
+      <li><label><input type="checkbox" class="chk" data-k="2"> Emosi naik-turun itu wajar</label></li>
+      <li><label><input type="checkbox" class="chk" data-k="3"> Aku tahu harus tanya ke siapa</label></li>
+      <li><label><input type="checkbox" class="chk" data-k="4"> Aku tidur 8–10 jam</label></li>
+    </ul>
+    <div class="lvlbox"><span class="lvl-n">Level 1</span><span class="lvl-t">Newbie explorer</span></div>
+  </div>
+</template>
+
+<template id="t-o2">
+  <div class="p backp">
+    <h2>Tentang AVORA</h2>
+    <p>Inisiatif pelajar untuk membantu remaja memahami pubertas dan membangun kebiasaan sehat, mendukung SDG 3: Good health and well-being.</p>
+    <h3>Satu tahun, tiga season</h3>
+    <ol class="road">
+      <li style="--c:#ff5fb4"><b>Puberty: Unlocked</b><span>Bulan 1–4 · pubertas & remaja</span></li>
+      <li style="--c:#b6f09c"><b>Habits: Unlocked</b><span>Bulan 5–8 · pola hidup sehat</span></li>
+      <li style="--c:#7cc8ff"><b>Character: Unlocked</b><span>Bulan 9–12 · karakter & stres</span></li>
+    </ol>
+    <div class="qr"><span>QR ke website AVORA</span></div>
+    <p class="sm">Kuis, glosarium, cerita anonim, dan tantangan 30 hari ada di website kami.</p>
+  </div>
+</template>
+
+<template id="t-i1">
+  <div class="p in1">
+    <span class="tagp">Patch notes</span>
+    <h2>Apa itu pubertas?</h2>
+    <p>Masa ketika tubuh berubah dari anak-anak menjadi dewasa, dipicu hormon. Mulainya beda-beda: umumnya 8–13 tahun pada perempuan dan 9–14 tahun pada laki-laki.</p>
+    <ul class="notes">
+      <li><span class="k new">BARU</span>Tinggi badan melonjak cepat</li>
+      <li><span class="k new">BARU</span>Rambut di ketiak & area kemaluan</li>
+      <li><span class="k upd">UPDATE</span>Kulit lebih berminyak, jerawat muncul</li>
+      <li><span class="k upd">UPDATE</span>Suara jadi lebih berat</li>
+      <li><span class="k new">BARU</span>Menstruasi atau mimpi basah</li>
+      <li><span class="k fix">NORMAL</span>Mood naik-turun & butuh privasi</li>
+    </ul>
+    <p class="sm">Lebih cepat atau lebih lambat dari teman itu normal.</p>
+  </div>
+</template>
+
+<template id="t-i2">
+  <div class="p in2">
+    <h2>Mitos vs fakta</h2>
+    <p class="sm">Tebak dulu, lalu klik kartunya.</p>
+    <div class="myths">
+      <button class="myth"><span class="f"><em>Mitos?</em>Jerawat muncul karena kamu jorok.</span><span class="b"><em>Fakta</em>Hormon bikin kelenjar minyak lebih aktif dan menyumbat pori.</span></button>
+      <button class="myth"><span class="f"><em>Mitos?</em>Siklus haid harus selalu tepat 28 hari.</span><span class="b"><em>Fakta</em>Di tahun-tahun awal, siklus sering belum teratur. Itu umum.</span></button>
+      <button class="myth"><span class="f"><em>Mitos?</em>Semua orang mulai puber di umur 12.</span><span class="b"><em>Fakta</em>Tiap tubuh punya jadwal sendiri, kira-kira 8–14 tahun.</span></button>
+      <button class="myth"><span class="f"><em>Mitos?</em>Mimpi basah tanda ada yang salah.</span><span class="b"><em>Fakta</em>Normal dan bagian dari pubertas laki-laki.</span></button>
+    </div>
+    <p class="score-m"><span class="mcount">0</span>/4 kartu terbuka</p>
+  </div>
+</template>
+
+<template id="t-i3">
+  <div class="p in3">
+    <h2>Survival kit</h2>
+    <div class="kit">
+      <div><b>8–10 jam</b><span>tidur tiap malam (AASM)</span></div>
+      <div><b>≤ 50 g</b><span>gula per hari, ±4 sdm (Kemenkes)</span></div>
+      <div><b>≤ 2 jam</b><span>layar untuk hiburan</span></div>
+      <div><b>60 menit</b><span>gerak tiap hari (WHO)</span></div>
+    </div>
+    <h3>Bingung? Tanya ke…</h3>
+    <ul class="ask">
+      <li>Orang tua atau kakak yang kamu percaya</li>
+      <li>Guru BK di sekolah</li>
+      <li>Layanan PKPR (Pelayanan Kesehatan Peduli Remaja) di Puskesmas</li>
+    </ul>
+  </div>
+</template>
+
+<script src="assets/leaflet.js"></script>
+</body>
+</html>
