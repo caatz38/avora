@@ -44,7 +44,7 @@ $('#units').addEventListener('click', e => { const n = e.target.closest('[data-n
   if (j) { e.preventDefault(); openApp(j.dataset.jump, j); return }
   if (!n) return; const id = n.dataset.n;
   if (id.startsWith('c')) { unlock('Season 3 terbuka di bulan 9. Sabar ya!'); return }
-  if (id === 'leaf') { finish('leaf', true); location.href = 'leaflet.html'; return }
+  if (id === 'leaf') { finish('leaf', true); location.href = 'assets/leaflet.html'; return }
   openApp(id, n) });
 
 /* ---------- stats, quests, hud ---------- */
